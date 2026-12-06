@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AnswerFirst · AI front desk and AI visibility for local businesses</title>
+<style>
+:root{--bg:#07060c;--tx:#f4f1ea;--mu:#a8a2b8;--g1:#f6dc8a;--g2:#d4af37;--g3:#a67c1c;--gb:rgba(255,255,255,.11);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth;background:var(--bg)}
+html::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:rgba(7,6,12,.92);z-index:60}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);background:transparent;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 480px at 85% -8%,rgba(139,92,246,.32),transparent 70%),radial-gradient(560px 400px at -5% 30%,rgba(212,175,55,.14),transparent 70%),radial-gradient(760px 560px at 60% 110%,rgba(76,29,149,.34),transparent 70%)}
+.w{width:min(1060px,100% - 36px);margin-inline:auto}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(7,6,12,.62);border-bottom:1px solid var(--gb);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.nb{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.lg{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.4px}
+.lg i{width:24px;height:24px;border-radius:50%;background:conic-gradient(from 210deg,var(--g1),#8b5cf6,var(--g2),var(--g1));box-shadow:0 0 18px rgba(139,92,246,.55)}
+.nl{display:flex;gap:26px}.nl a{color:var(--mu);text-decoration:none;font-size:14px;font-weight:500}.nl a:hover{color:var(--g1)}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:500;letter-spacing:-.5px;margin:0}
+h1{font-size:clamp(38px,6.4vw,66px);line-height:1.03;margin-bottom:18px}
+h2{font-size:clamp(28px,4.6vw,42px);line-height:1.12;margin-bottom:10px}
+.au{background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eb{display:inline-block;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--g1);font-weight:600;margin-bottom:12px}
+.lead{color:var(--mu);font-size:clamp(16px,2.2vw,19px);max-width:540px;margin:0 0 26px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 0 40px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ch span{font-size:13px;color:var(--mu);padding:6px 12px;border:1px solid var(--gb);border-radius:99px;background:rgba(255,255,255,.03)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));color:#1a1204;font:inherit;font-weight:700;letter-spacing:.2px;cursor:pointer;text-decoration:none;box-shadow:0 6px 22px rgba(212,175,55,.28),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .15s,filter .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07);box-shadow:0 10px 28px rgba(212,175,55,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5;pointer-events:none}
+.btn.g{background:rgba(255,255,255,.05);color:var(--g1);border:1px solid rgba(212,175,55,.5);box-shadow:none;margin-left:10px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.g:hover{background:rgba(212,175,55,.12)}.btn.sm{min-height:40px;padding:8px 18px;font-size:14px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid var(--gb);border-radius:20px;padding:22px;margin-bottom:14px;box-shadow:0 14px 36px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.09);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pv{padding:20px}.pv .lb{font-size:12px;color:var(--mu);margin-bottom:12px;display:flex;justify-content:space-between}
+section.w{padding:56px 0}
+.sh{text-align:center;max-width:640px;margin:0 auto 28px}.sh p{color:var(--mu);margin:0}
+.sc{text-align:center}
+.seg{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--gb);border-radius:14px;padding:4px;margin:0 0 18px;gap:4px;max-width:100%;overflow-x:auto;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.seg button{min-height:42px;padding:9px 18px;border:0;background:transparent;color:var(--mu);border-radius:10px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.seg button.on{background:linear-gradient(135deg,var(--g1),var(--g2) 60%,var(--g3));color:#1a1204;box-shadow:0 4px 14px rgba(212,175,55,.3)}
+.dm{max-width:820px;margin:0 auto;text-align:left}
+label{display:block;font-size:11px;color:var(--g1);margin:14px 0 6px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+input,textarea,select{width:100%;min-height:48px;padding:12px 15px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.045);color:var(--tx);font:inherit;font-size:16px;box-shadow:inset 0 1px 3px rgba(0,0,0,.35);transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#7d7790}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--g2);box-shadow:0 0 0 3px rgba(212,175,55,.2),0 0 18px rgba(139,92,246,.25)}
+textarea{min-height:100px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23d4af37' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+option{background:#14111f;color:var(--tx)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ex{margin-top:16px;font-size:13px;color:var(--mu)}
+.ex button{margin:4px 0 0 6px;min-height:34px;border:1px solid rgba(139,92,246,.5);background:rgba(139,92,246,.12);color:#d9ccff;border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+.ex button:hover{background:rgba(139,92,246,.25)}
+#chat,.mc{display:flex;flex-direction:column;gap:9px}
+#chat{max-height:340px;overflow-y:auto;margin-bottom:12px;scrollbar-width:thin}
+.m{padding:10px 14px;border-radius:16px;max-width:86%;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--g1),var(--g2));color:#1a1204;border-bottom-right-radius:5px}
+.m.a{align-self:flex-start;background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.3);border-bottom-left-radius:5px}
+.send{display:flex;gap:8px}.send input{flex:1;min-width:0}
+.hide{display:none}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.q{border-top:1px solid var(--gb);padding:14px 0}
+.score{font:500 clamp(48px,12vw,64px)/1 "Iowan Old Style",Palatino,Georgia,serif;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.br{display:grid;grid-template-columns:84px 1fr 34px;gap:10px;align-items:center;margin:8px 0}
+.bt{height:10px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
+.bt i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,var(--g2));border-radius:6px;transition:width .4s}
+.pk{border-top:1px solid var(--gb);padding:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid .card{margin:0;color:var(--mu);font-size:15px;padding:20px}.grid b{display:block;margin-bottom:4px;color:var(--tx);font-size:16px}
+.nf{text-align:center;color:var(--mu);margin-top:18px;font-size:14px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.st .card{margin:0}.st b{display:block;margin-bottom:4px;font-size:17px}.st p{margin:0;color:var(--mu)}
+.st .n{font:500 40px/1 "Iowan Old Style",Palatino,Georgia,serif;margin-bottom:10px;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta{text-align:center;padding:52px 22px;border-radius:26px;background:linear-gradient(135deg,rgba(139,92,246,.24),rgba(212,175,55,.12));border:1px solid rgba(212,175,55,.35);box-shadow:0 24px 60px rgba(76,29,149,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cta p{color:var(--mu);max-width:520px;margin:0 auto 22px}
+small,.mu{color:var(--mu)}
+footer{border-top:1px solid var(--gb);padding:26px 0 44px;color:var(--mu);font-size:13px}
+.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:40px 0 20px;gap:28px}.nl{display:none}}
+@media(max-width:620px){.row{grid-template-columns:1fr}.btn.g{margin:10px 0 0}.hero .btn,.cta .btn{width:100%}section.w{padding:40px 0}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.sc>div{text-align:left}
+.pz{margin:6px 0 0}.pz button{margin:4px 6px 0 0}.pz button.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#1a1204;border-color:transparent;font-weight:600}
+.ch2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.ch2 span{font-size:12px;color:#7ee2b8}
+.qr{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.qr:empty{display:none}
+.qr button{min-height:36px;border:1px solid rgba(139,92,246,.5);background:rgba(139,92,246,.12);color:#d9ccff;border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}.qr button:hover{background:rgba(139,92,246,.25)}
+details.card summary{cursor:pointer;color:var(--g1);font-weight:600;min-height:28px}
+</style>
+</head><body>
+<nav class="nav"><div class="w nb"><div class="lg"><i></i>AnswerFirst</div>
+<div class="nl"><a href="#demo">Live demo</a><a href="#who">Who it’s for</a><a href="#how">How it works</a></div>
+<a class="btn sm" href="#cta">Free pilot</a></div></nav>
+<main>
+<div class="w hero">
+<div><span class="eb">AI front desk · AI visibility</span>
+<h1>Be the <span class="au">answer</span> your customers hear first.</h1>
+<p class="lead">An AI front desk that replies to every enquiry in seconds, and a visibility check that shows whether ChatGPT, Gemini, Claude and Perplexity recommend you. Try both with your own business.</p>
+<a class="btn" href="#demo">Try the live demo</a><a class="btn g" href="#cta">Get a free pilot</a>
+<div class="ch"><span>Replies in seconds</span><span>Captures name and phone</span><span>Built on your real details</span></div></div>
+<div class="card pv"><div class="lb"><span>Example conversation</span><span>Front desk</span></div>
+<div class="mc"><div class="m u">Do you have a slot tomorrow evening?</div>
+<div class="m a">Yes, we have 5:30 pm and 6:15 pm open. Share your name and number and our team will confirm.</div>
+<div class="m u">Root canal ka kitna lagega?</div>
+<div class="m a">It starts from the price listed on our services. I can book a consultation for you.</div></div></div>
+</div>
+
+<section class="w" id="demo">
+<div class="sh"><span class="eb">Live demo</span><h2>Try it on your business</h2><p>Enter your details, then see it work.</p></div>
+<div class="dm"><div class="sc"><div class="seg" role="tablist"><button id="t1" class="on" role="tab">AI front desk</button><button id="t2" role="tab">AI visibility scorecard</button></div>
+
+<div id="p1">
+<div class="card"><label>Pick a business, then chat as a customer</label><div class="ex pz" id="bz"></div></div>
+<div class="card" id="cc"><div class="ch2"><b id="cn"></b><span>● Online</span></div>
+<div id="chat" aria-live="polite"></div><div id="qr" class="qr"></div>
+<div class="send"><input id="msg" aria-label="Customer message" placeholder="Type like a customer, in English or Hinglish"><button class="btn" id="snd">Send</button></div>
+<small>Sample business data for demonstration. It answers only from the business details and never invents prices.</small></div>
+<details class="card"><summary>Use your own business details</summary>
+<div class="row"><div><label for="bn">Business name</label><input id="bn"></div><div><label for="bt">Business type</label><input id="bt"></div></div>
+<label for="bh">Hours</label><input id="bh">
+<label for="bi">Services, prices, policies, FAQs (short sentences)</label><textarea id="bi"></textarea>
+<div style="margin-top:14px"><button class="btn" id="go">Start with my details</button></div></details>
+</div>
+<div id="p2" class="hide">
+<div class="card">
+<div class="row"><div><label for="vb">Brand</label><input id="vb"></div><div><label for="vc">Category</label><input id="vc" placeholder="dental clinic"></div></div>
+<label for="vl">Area or city</label><input id="vl" placeholder="Patliputra, Patna">
+<div style="margin-top:14px"><button class="btn" id="vg">Build the test grid</button></div>
+</div>
+<div class="card hide" id="vr"></div>
+</div>
+</div></div>
+</section>
+
+<section class="w" id="who">
+<div class="sh"><span class="eb">Who it’s for</span><h2>Built for businesses that win on fast replies</h2><p>Where the same questions repeat and a missed enquiry is a lost customer.</p></div>
+<div class="grid">
+<div class="card"><b>Clinics and dental practices</b>Appointments, prices and timings, answered at any hour.</div>
+<div class="card"><b>Salons, spas and gyms</b>Bookings, packages and offers without tying up staff.</div>
+<div class="card"><b>Coaching and tuition centres</b>Fee, batch and admission questions handled instantly.</div>
+<div class="card"><b>Real estate agents</b>Capture and qualify leads before they call a rival.</div>
+<div class="card"><b>Home services</b>Repair, plumbing, AC and cleaning enquiries turned into booked jobs.</div>
+<div class="card"><b>Restaurants and hotels</b>Reservations, menus and room enquiries in one place.</div>
+<div class="card"><b>Car and bike service centres</b>Slots, estimates and pickup requests.</div>
+<div class="card"><b>Travel and event planners</b>Quotes and itinerary questions answered first.</div>
+</div>
+<p class="nf">Not a fit: medical emergencies or diagnosis, and deals that need live negotiation.</p>
+</section>
+
+<section class="w" id="how">
+<div class="sh"><span class="eb">How it works</span><h2>A free pilot, built before you pay</h2></div>
+<div class="st">
+<div class="card"><div class="n">1</div><b>Message me</b><p>Send your business name and what customers ask most.</p></div>
+<div class="card"><div class="n">2</div><b>I build it first</b><p>You get a working demo on your real details, no payment upfront.</p></div>
+<div class="card"><div class="n">3</div><b>You decide</b><p>Like it? We take it live. If not, you keep the insights.</p></div>
+</div>
+<p class="nf">Honest note: nobody can pay AI assistants to place a business first in their normal answers. I improve what they read, so the chance goes up. No rank is guaranteed.</p>
+</section>
+
+<section class="w" id="cta"><div class="cta">
+<span class="eb">Free pilot</span><h2>Want to see it on your business?</h2>
+<p id="cx">Message me on X with the word PILOT and your business name.</p>
+<a class="btn" id="xl" href="#cta">Message on X</a>
+</div></section>
+</main>
+<footer><div class="w fb"><span>AnswerFirst · AI front desk and AI visibility for local businesses</span><span>Demo results come from AI and are indicative, not a guarantee.</span></div></footer>
+<script>
+const $=id=>document.getElementById(id),H="KumarDevmn";let S=null,ctx=null,hist=[];
+if(H!=="YOUR_HANDLE"){$("xl").href="https://x.com/"+H;$("cx").textContent="Message @"+H+" on X with the word PILOT and your business name."}
+function tab(n){$("p1").classList.toggle("hide",n!=="1");$("p2").classList.toggle("hide",n!=="2");$("t1").classList.toggle("on",n==="1");$("t2").classList.toggle("on",n==="2")}
+$("t1").onclick=()=>tab("1");$("t2").onclick=()=>tab("2");
+const KB={
+dental:{l:"Dental clinic",n:"Smile Care Dental",h:"Mon–Sat 9am–7pm, Sunday closed",a:"12 Park Road, Patna",
+sv:[["Check-up and cleaning","cleaning,checkup,check up,scaling,polish,check-up","₹800","It takes about 30 minutes."],["Teeth whitening","whitening,whiten,bleaching,teeth white","₹4,000",""],["Root canal","root canal,rct,nerve","from ₹4,000","It usually takes 1–2 visits."],["Braces","braces,brace,aligner,aligners,orthodontic","from ₹30,000","We start with a consultation."],["Dental implant","implant,implants","from ₹25,000 per tooth",""]],
+fq:[["insurance,cashless,mediclaim","Most major insurance is accepted. Please bring your card."],["emergency,pain,urgent,toothache,swelling","Emergency visits are handled the same day. Please call us first so we can fit you in."],["cancel,reschedule,postpone","Please tell us 24 hours ahead to cancel or reschedule."],["payment,pay,upi,card,cash,emi","We accept UPI, cards and cash. EMI is available on braces and implants."],["parking","Parking is available in front of the clinic."],["xray,x ray,new patient,first visit,first time","New patients get a free X-ray with their first check-up."],["child,children,kids,kid,pediatric","Yes, we treat children too."]],
+qs:["Root canal ka kitna lagega?","Are you open on Sunday?","Do you accept insurance?","I have severe tooth pain"]},
+salon:{l:"Beauty salon",n:"Glow Studio",h:"Daily 10am–8pm",a:"Shop 4, City Center, Patna",
+sv:[["Haircut","haircut,hair cut,trim","₹500",""],["Facial","facial,cleanup,clean up","from ₹1,200","It takes about 60 minutes."],["Hair spa","hair spa,hairspa","₹1,500",""],["Hair colour","colour,color,coloring,highlights,balayage","from ₹2,500","The final price depends on hair length."],["Keratin treatment","keratin,smoothening,straightening,rebonding","from ₹6,000",""],["Bridal makeup","bridal,bride,wedding,makeup,make up","from ₹15,000","A free trial is included."]],
+fq:[["walk in,walkin,appointment needed","Walk-ins are welcome, but booking ahead guarantees your slot."],["cancel,reschedule,postpone","Please tell us 6 hours before to cancel or reschedule."],["payment,pay,upi,card,cash","We accept UPI, cards and cash."],["men,male,women,ladies,gents,unisex","Yes, we serve both men and women."],["trial,bridal trial","Bridal bookings include a free makeup trial."],["products,brands,brand","We use trusted professional brands. Tell us your skin or hair type and we will suggest the right one."]],
+qs:["Haircut ka rate kya hai?","Bridal makeup price?","Do you take walk-ins?","Book an appointment"]},
+coach:{l:"Coaching institute",n:"Topper Academy",h:"Mon–Sat 8am–8pm",a:"Boring Road, Patna",
+sv:[["Class 6–8 foundation","foundation,class 6,class 7,class 8,6th,7th,8th","₹12,000 per year",""],["Class 9–10 batch","class 9,class 10,9th,10th,board,boards","₹18,000 per year",""],["JEE batch","jee,iit,engineering","₹45,000 per year","Batches start in April."],["NEET batch","neet,medical,doctor","₹48,000 per year","Batches start in April."]],
+fq:[["demo,trial,free class","A free demo class runs every Saturday at 10am. Book a seat to attend."],["scholarship,discount,concession","We run a scholarship test every month. Top scorers get a fee discount."],["installment,instalment,emi,part payment","Fees can be paid in 3 instalments."],["start,starts,begin,new batch,admission,admissions","New batches start in April. Admissions are open now."],["recording,recorded,online,missed class","Missed classes are available as recordings for enrolled students."],["doubt,doubts,extra class","Daily doubt sessions are included in every batch."],["cancel,refund","Fee refund is possible within 7 days of joining."]],
+qs:["JEE batch ki fees kitni hai?","Is there a demo class?","Scholarship milti hai?","Book a demo class"]},
+realty:{l:"Real estate agency",n:"Prime Nest Realty",h:"Mon–Sat 10am–7pm, Sunday by appointment",a:"Kankarbagh, Patna",
+sv:[["2 BHK flats for sale","2bhk,2 bhk,two bedroom","from ₹45 lakh","Ready-to-move and under-construction options are available."],["3 BHK flats for sale","3bhk,3 bhk,three bedroom","from ₹65 lakh",""],["Rental homes","rent,rental,rented,lease","from ₹12,000 per month",""],["Plots and land","plot,plots,land","from ₹18 lakh","We list verified titles only."],["Home loan help","home loan,finance","free","We help with bank paperwork and eligibility."]],
+fq:[["site visit,see property","Site visits are free and we can arrange one within 48 hours."],["brokerage,commission,charges","Brokerage is charged only when a deal closes."],["legal,documents,paperwork,registry,verified","We verify property papers and help with registry before you pay."],["sell,list,owner,my property","Yes, we list properties for owners too. Share the area, size and expected price."],["negotiate,negotiation,final price","Our team can negotiate with the owner on your behalf."]],
+qs:["2BHK ka price kya hai?","Do you arrange site visits?","Brokerage kitni hai?","I want to rent a flat"]},
+home:{l:"Home services",n:"CoolFix Home Care",h:"Daily 8am–9pm",a:"We serve all of Patna city",
+sv:[["AC service","ac service,ac servicing,service ac,ac cleaning,ac wash","₹599",""],["AC gas refill","gas,refill,gas refill,gas leak","from ₹2,200",""],["AC repair","ac repair,repair ac,not cooling,cooling,water leak","₹299 for inspection","The inspection fee is adjusted in the repair bill."],["Plumber visit","plumber,plumbing,tap,pipe,leakage","₹249","Parts are charged extra."],["Electrician visit","electrician,electric,wiring,switch,fan","₹249","Parts are charged extra."],["Deep home cleaning","deep cleaning,cleaning home,house cleaning,sofa,kitchen cleaning","from ₹1,999",""]],
+fq:[["warranty,guarantee","Repairs come with a 30-day service warranty."],["today,same day,urgent,emergency,immediately,abhi","We offer same-day visits. Share your area and we will confirm the earliest slot."],["area,locality,serve,coverage","We cover all of Patna city. Share your locality to confirm."],["payment,pay,upi,card,cash","Pay after the work is done, by UPI, card or cash."],["technician,verified,trained","All technicians are verified and trained."]],
+qs:["AC service ka rate?","AC cooling nahi kar raha","Same day visit possible hai?","Book a technician"]}};
+const I={greet:"hi,hello,hey,hii,hlo,namaste,good morning,good evening",thanks:"thanks,thank you,thankyou,shukriya,dhanyavad,thx",bye:"bye,goodbye",
+book:"book,booking,appointment,appoint,slot,schedule,reserve",
+price:"price,prices,cost,charge,charges,fee,fees,rate,rates,kitna,kharcha,paisa,pricing,rupees,rupaye,rs,₹,how much,lagega,lagenge",
+hours:"open,opens,close,closes,timing,timings,hours,kab,baje,khule,khula,band,sunday,saturday,working hours",
+addr:"address,location,where,kahan,kaha,map,direction,directions,reach,pata,located",
+svc:"services,service list,treatments,courses,batches,what do you do,kya kya,list,options,menu,packages",
+human:"call me,call back,callback,phone,number,human,person,talk,speak,contact,whatsapp,owner,manager"};
+const HG=/[\u0900-\u097f]|\b(kya|kitna|kitne|kitni|hai|hain|nahi|nhi|mujhe|chahiye|karna|batao|bataiye|khule|aap|mera|hoon|lagega|raha|rha|karo|kal|aaj|kab|baje|ka|ki|ke|batana|milti)\b/i;
+let K=null,L=0,B=null,X={};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const norm=t=>" "+t.toLowerCase().replace(/[^a-z0-9\u0900-\u097f₹ ]/g," ").replace(/\s+/g," ").trim()+" ";
+const mt=(t,a)=>t.includes(" "+a+" ")||(a.length>5&&t.includes(a));
+const any=(t,s)=>s.split(",").some(a=>mt(t,a.trim()));
+const T=(e,h)=>L?h:e;
+function add(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("chat").appendChild(d);$("chat").scrollTop=1e9;return d}
+function ent(t){let b=null,n=0;K.sv.forEach(v=>(v[0].toLowerCase()+","+v[1]).split(",").forEach(a=>{a=a.trim();if(a&&mt(t,a)&&a.length>n){n=a.length;b=v}}));return b}
+function faq(t,sub){let b=null,n=0;(sub||K.fq).forEach(f=>{const c=f[0].split(",").filter(a=>a&&mt(t,a.trim())).length;if(c>n){n=c;b=f[1]}});return b}
+const pt=e=>{const f=/^from/i.test(e[2]);return T(e[0]+(f?" starts ":" is ")+e[2]+".",e[0]+" ka charge "+e[2].replace(/^from\s*/i,"")+(f?" se shuru hota hai.":" hai."))};
+const lst=()=>K.sv.map(x=>x[0]).join(", ");
+function ask(){const s=B.s;return s==="svc"?T("Sure! Which service would you like? "+lst()+".","Zaroor! Kaunsi service chahiye? "+lst()+"."):s==="name"?T("May I have your name?","Aapka naam bataiye?"):s==="ph"?T("Thanks "+B.d.name+"! What is your phone number?","Dhanyavad "+B.d.name+"! Apna phone number bataiye?"):T("Which day and time suit you?","Kaunsa din aur time theek rahega?")}
+function step(raw,t){const s=B.s;
+if(s==="svc"){const e=ent(t);if(!e)return null;B.d.svc=e[0];X.svc=e;B.s="name";return ask()}
+if(s==="name"){const n=raw.replace(/^(my name is|i am|i m|mera naam|main|naam)\s+/i,"").replace(/\b(hai|hoon|hun)\b/gi,"").trim();
+if(n.length<2||n.split(" ").length>4||/[\d?]/.test(n)||/^(yes|no|ok|okay|haan|han|nahi|hmm)$/i.test(n)||Object.values(I).some(x=>any(t,x))||HG.test(n)||faq(t)||ent(t))return null;
+B.d.name=n.replace(/\b\w/g,c=>c.toUpperCase());B.s="ph";return ask()}
+if(s==="ph"){const m=raw.replace(/[\s-]/g,"").match(/\+?\d{10,13}/);if(m){B.d.ph=m[0];B.s="tm";return ask()}
+if(/\d/.test(raw))return T("That number looks incomplete. Could you share a 10-digit mobile number?","Yeh number adhoora lag raha hai. Kya aap 10 digit ka mobile number bata sakte hain?");return null}
+B.d.tm=raw.trim();const d=B.d;B=null;
+if(d.svc==="Callback request")return T("Thank you "+d.name+"! Our team will call you on "+d.ph+" "+d.tm+".","Dhanyavad "+d.name+"! Hamari team "+d.ph+" par "+d.tm+" call karegi.");
+return T("Thank you "+d.name+"! I have noted "+(d.svc||"your request")+" for "+d.tm+". Our team will call "+d.ph+" to confirm.","Dhanyavad "+d.name+"! "+(d.svc||"Aapki request")+" ke liye "+d.tm+" note kar liya hai. Hamari team "+d.ph+" par call karke confirm karegi.")}
+function reply(raw,t,w,fl){const e=ent(t),p=any(t,I.price);if(e)X.svc=e;
+const o=X.o;X.o=0;if(o&&!fl&&/^ ?(yes|yeah|yep|sure|ok|okay|please|haan|han|ji|kar do|kardo) ?$/.test(t)){B={s:"name",d:{svc:X.svc?X.svc[0]:""}};return ask()}
+if(any(t,I.greet)&&w<=4)return T("Hello! Welcome to "+K.n+". How can I help you today?","Namaste! "+K.n+" mein aapka swagat hai. Main kaise madad kar sakta hoon?");
+if(any(t,I.thanks))return T("You are welcome! Anything else I can help with?","Aapka swagat hai! Aur kuch poochna hai?");
+if(any(t,I.bye)&&w<=3)return T("Thank you for visiting. Have a great day!","Dhanyavad! Aapka din shubh ho.");
+if(any(t,I.book)&&!p){B={s:(K.sv.length&&!e)?"svc":"name",d:{svc:e?e[0]:""}};return (e?T("Happy to arrange "+e[0]+". ","Zaroor, "+e[0]+" arrange kar dete hain. "):"")+ask()}
+if(p){if(e){X.o=1;return pt(e)+(e[3]?" "+e[3]:"")+T(" Would you like me to book it?"," Kya main booking kar doon?")}
+{const g=faq(t);if(g)return g}
+if(K.sv.length)return T("Here are our prices: ","Hamare prices: ")+K.sv.map(x=>x[0]+" "+x[2]).join("; ")+".";
+const f=K.fq.filter(x=>/\d/.test(x[1]));if(f.length)return f.map(x=>x[1]).join(" ")}
+if(K.h&&any(t,I.hours))return T("We are open "+K.h+".","Hamare timings: "+K.h+".");
+if(K.a&&any(t,I.addr))return T("We are at "+K.a+".","Hum "+K.a+" par hain.");
+if(K.sv.length&&any(t,I.svc))return T("We offer: ","Hamari services: ")+lst()+".";
+const f=faq(t);if(f)return f;
+if(e){X.o=1;return e[0]+": "+e[2]+"."+(e[3]?" "+e[3]:"")+T(" Would you like me to arrange it?"," Kya main arrange kar doon?")}
+if(fl)return T("I do not have that detail, but our team will help.","Yeh detail mere paas nahi hai, team madad karegi.");
+B={s:"name",d:{svc:"Callback request"}};
+return any(t,I.human)?T("Of course, our team can call you. May I have your name?","Zaroor, hamari team aapko call karegi. Aapka naam bataiye?"):T("I do not have that detail, but I can have our team call you back. May I have your name?","Yeh jankari mere paas nahi hai, lekin hamari team aapko call kar sakti hai. Aapka naam bataiye?")}
+function answer(raw){const t=norm(raw),w=t.trim().split(" ").length;
+if(B){if(any(t,I.book))return ask();const r=step(raw,t);if(r)return r;return reply(raw,t,w,true)+" "+ask()}
+return reply(raw,t,w,false)}
+function chips(first){const q=$("qr");q.textContent="";const l=first?K.qs:(B?[]:[T("Prices","Prices batao"),T("Opening hours","Timings batao"),T("Book an appointment","Booking karni hai")]);
+l.forEach(x=>{const b=document.createElement("button");b.textContent=x;b.onclick=()=>send(x);q.appendChild(b)})}
+async function send(v){v=(v||"").trim();if(!v||!K)return;$("msg").value="";add(v,"u");$("qr").textContent="";
+if(HG.test(v))L=1;else if(v.split(" ").length>3)L=0;
+const el=add("•••","a");$("snd").disabled=true;const r=answer(v);await sleep(380+Math.min(900,r.length*9));
+el.textContent=r;$("snd").disabled=false;chips(false)}
+function start(k,kb){K=kb||KB[k];B=null;X={};L=0;$("cn").textContent=K.n+" · "+K.l;$("chat").textContent="";
+add("Hello! Welcome to "+K.n+". How can I help you today?","a");chips(true);
+document.querySelectorAll("#bz button").forEach(b=>b.classList.toggle("on",b.dataset.k===k))}
+Object.keys(KB).forEach(k=>{const b=document.createElement("button");b.textContent=KB[k].l;b.dataset.k=k;b.onclick=()=>start(k);$("bz").appendChild(b)});
+$("go").onclick=()=>{const n=$("bn").value.trim(),i=$("bi").value.trim();if(!n||!i){$("bn").focus();return}
+const fq=i.split(/[\n.]+/).map(x=>x.trim()).filter(Boolean).map(x=>[[...new Set(x.toLowerCase().match(/[a-z0-9₹]{4,}/g)||[])].join(","),x+"."]);
+start("custom",{l:$("bt").value.trim()||"Business",n:n,h:$("bh").value.trim(),a:"",sv:[],fq:fq,qs:["What are your hours?","What are your prices?","Book an appointment"]});$("cc").scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("snd").onclick=()=>send($("msg").value);$("msg").onkeydown=e=>{if(e.key==="Enter")send($("msg").value)};
+start("dental");
+const E=["ChatGPT","Gemini","Claude","Perplexity"],PT={m:0,"1":100,"2":75,"3":55,"4":35,x:50};
+const O=[["","Not tested"],["m","Missing"],["1","#1"],["2","#2"],["3","#3"],["4","#4 or lower"],["x","Mentioned"]];
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+$("vg").onclick=()=>{const b=$("vb").value.trim(),c=$("vc").value.trim(),l=$("vl").value.trim();if(!b||!c||!l)return;
+const Q=["best "+c+" in "+l,c+" cost in "+l,c+" near "+l,"which "+c+" can I trust in "+l],box=$("vr"),sel=[],res=el("div");
+box.textContent="";box.classList.remove("hide");
+box.appendChild(el("small","","Ask each question in the four apps, then record where "+b+" appears."));
+function calc(){res.textContent="";const per=E.map(()=>[]),all=[];
+sel.forEach(([j,s])=>{if(s.value!==""){per[j].push(PT[s.value]);all.push(PT[s.value])}});
+const av=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null,t=av(all);
+if(t===null){res.appendChild(el("small","","Pick a result in at least one box to see the score."));return}
+res.appendChild(el("div","score",t+" / 100"));
+res.appendChild(el("small","",t<25?"Mostly invisible: a strong case for a visibility audit.":t<60?"Partly visible: clear gaps to close.":"Visible: protect and grow it."));
+E.forEach((n,j)=>{const v=av(per[j]),r=el("div","br");r.appendChild(el("span","",n));const bt=el("div","bt"),i=document.createElement("i");i.style.width=(v||0)+"%";bt.appendChild(i);r.appendChild(bt);r.appendChild(el("span","",v===null?"–":v));res.appendChild(r)});
+const cp=el("button","btn g","Copy summary");cp.onclick=()=>{const tx=b+" · AI visibility "+t+"/100\n"+E.map((n,j)=>n+": "+(av(per[j])===null?"not tested":av(per[j]))).join("\n");
+try{navigator.clipboard.writeText(tx)}catch(e){}const ta=el("textarea");ta.value=tx;res.appendChild(ta);ta.select()};res.appendChild(cp)}
+Q.forEach(q=>{const d=el("div","q");d.appendChild(el("strong","",q));const g=el("div","g4");
+E.forEach((n,j)=>{const w=el("div");w.appendChild(el("small","",n));const s=document.createElement("select");s.setAttribute("aria-label",n+": "+q);
+O.forEach(o=>{const p=document.createElement("option");p.value=o[0];p.textContent=o[1];s.appendChild(p)});s.onchange=calc;sel.push([j,s]);w.appendChild(s);g.appendChild(w)});
+d.appendChild(g);box.appendChild(d)});
+box.appendChild(res);calc();
+const pl=el("div");pl.appendChild(el("h2","","How to move up"));
+pl.appendChild(el("p","mu","Nobody can pay ChatGPT, Gemini, Claude or Perplexity to put a business first in its normal answers. What works is fixing the sources the AI reads: complete listings, reviews, clear price and FAQ pages, and the same name, address and phone everywhere. It takes weeks, and no rank can be guaranteed."));
+[["Visibility audit","15 questions tested across all four apps, plus a competitor gap report"],["Visibility sprint","Listings, reviews, FAQ and price pages, consistent details, then a re-test after 30 days"],["Paid ads (optional)","ChatGPT sells labelled ads, shown separately from answers. Billed by the platform. Check availability for your area"]].forEach(k=>{
+const d=el("div","pk");d.appendChild(el("strong","",k[0]));d.appendChild(el("div","mu",k[1]));pl.appendChild(d)});
+box.appendChild(pl)};
+</script></body></html>
